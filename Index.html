@@ -1,1 +1,441 @@
 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Christmas for Zuan ♡</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #010805;
+  color: white;
+  font-family: Georgia, serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.scene {
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 35px 15px;
+  text-align: center;
+  z-index: 2;
+}
+
+h1 {
+  font-size: clamp(23px, 6vw, 34px);
+  letter-spacing: 5px;
+  color: #bdffd1;
+  text-shadow: 0 0 10px #00ff77,
+               0 0 30px #00ff77;
+  animation: titleGlow 2s infinite alternate;
+}
+
+.subtitle {
+  color: #8ecba4;
+  margin: 12px 0 20px;
+  letter-spacing: 3px;
+  font-size: 12px;
+}
+
+@keyframes titleGlow {
+  to { text-shadow: 0 0 25px #00ff77; }
+}
+
+/* Christmas tree */
+
+.tree {
+  width: min(85vw, 330px);
+  overflow: visible;
+}
+
+.tree-line {
+  fill: none;
+  stroke: #48ff9a;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1300;
+  stroke-dashoffset: 1300;
+  filter: drop-shadow(0 0 5px #00ff77)
+          drop-shadow(0 0 15px #00ff77);
+  animation: drawTree 5s ease forwards;
+}
+
+@keyframes drawTree {
+  to { stroke-dashoffset: 0; }
+}
+
+.star {
+  fill: #fff4a3;
+  filter: drop-shadow(0 0 12px gold);
+  animation: starGlow 1.3s infinite alternate;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes starGlow {
+  to { transform: scale(1.3) rotate(20deg); }
+}
+
+/* Floating icons */
+
+.floating {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.float-icon {
+  position: absolute;
+  bottom: -60px;
+  font-size: 25px;
+  animation: floatUp 12s linear infinite;
+  filter: drop-shadow(0 0 8px #39ff91);
+}
+
+.float-icon:nth-child(1) { left: 5%; animation-delay: 0s; }
+.float-icon:nth-child(2) { left: 20%; animation-delay: 2s; }
+.float-icon:nth-child(3) { left: 35%; animation-delay: 4s; }
+.float-icon:nth-child(4) { left: 50%; animation-delay: 1s; }
+.float-icon:nth-child(5) { left: 65%; animation-delay: 5s; }
+.float-icon:nth-child(6) { left: 80%; animation-delay: 3s; }
+.float-icon:nth-child(7) { left: 93%; animation-delay: 6s; }
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) rotate(0);
+    opacity: 0;
+  }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  100% {
+    transform: translateY(-115vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* Snow */
+
+.snow {
+  position: fixed;
+  inset: -100px 0 0;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.snowflake {
+  position: absolute;
+  top: -30px;
+  color: white;
+  text-shadow: 0 0 10px #baffff;
+  animation: snowFall linear infinite;
+}
+
+@keyframes snowFall {
+  to {
+    transform: translateY(115vh) rotate(360deg);
+  }
+}
+
+/* Moving deer */
+
+.deer {
+  position: fixed;
+  top: 18%;
+  left: -100px;
+  font-size: 38px;
+  z-index: 2;
+  animation: deerRun 15s linear infinite;
+  filter: drop-shadow(0 0 10px gold);
+}
+
+@keyframes deerRun {
+  from { left: -100px; }
+  to { left: 110%; }
+}
+
+/* Decorations */
+
+.decorations {
+  display: flex;
+  gap: 22px;
+  margin: 20px 0;
+  font-size: 27px;
+  justify-content: center;
+}
+
+.present {
+  animation: shake 2s infinite;
+}
+
+.bell {
+  display: inline-block;
+  animation: ring 1.5s infinite;
+}
+
+@keyframes shake {
+  0%, 90%, 100% { transform: rotate(0); }
+  93% { transform: rotate(12deg); }
+  97% { transform: rotate(-12deg); }
+}
+
+@keyframes ring {
+  0%, 100% { transform: rotate(0); }
+  25% { transform: rotate(15deg); }
+  75% { transform: rotate(-15deg); }
+}
+
+/* Button */
+
+button {
+  border: 1px solid #43ff91;
+  border-radius: 30px;
+  background: #052313;
+  color: #c6ffda;
+  padding: 14px 25px;
+  font-size: 14px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  box-shadow: 0 0 15px #00ff77;
+  transition: .3s;
+}
+
+button:hover {
+  background: #0c4a28;
+  box-shadow: 0 0 30px #00ff77;
+  transform: scale(1.05);
+}
+
+/* Letter */
+
+.letter {
+  display: none;
+  width: min(92vw, 430px);
+  padding: 30px 22px;
+  margin: 25px auto;
+  border: 1px solid #54ff9c;
+  border-radius: 18px;
+  background: rgba(0, 25, 13, .94);
+  box-shadow: 0 0 20px #00ff77,
+              inset 0 0 20px #06391e;
+  animation: letterOpen 1.5s ease forwards;
+  line-height: 2;
+}
+
+@keyframes letterOpen {
+  from {
+    opacity: 0;
+    transform: translateY(35px) scale(.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.letter h2 {
+  color: #c5ffda;
+  margin-bottom: 20px;
+  text-shadow: 0 0 10px #00ff77;
+}
+
+.letter p {
+  font-size: 17px;
+  color: #effff3;
+}
+
+.signature {
+  margin-top: 25px;
+  font-size: 22px;
+  font-style: italic;
+  color: #baffd1;
+  text-shadow: 0 0 10px #00ff77;
+}
+
+.footer {
+  color: #72b98e;
+  font-size: 11px;
+  letter-spacing: 3px;
+  margin-top: 25px;
+}
+
+/* Hearts after opening */
+
+.heart {
+  position: fixed;
+  bottom: -30px;
+  z-index: 8;
+  pointer-events: none;
+  animation: heartUp 4s ease-out forwards;
+}
+
+@keyframes heartUp {
+  to {
+    transform: translateY(-100vh) rotate(40deg);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snowflake, .deer, .float-icon {
+    animation-duration: 30s;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="floating">
+  <span class="float-icon">🌲</span>
+  <span class="float-icon">⭐</span>
+  <span class="float-icon">❄️</span>
+  <span class="float-icon">🎁</span>
+  <span class="float-icon">🔔</span>
+  <span class="float-icon">🦌</span>
+  <span class="float-icon">🎄</span>
+</div>
+
+<div class="snow" id="snow"></div>
+
+<div class="deer">🦌</div>
+
+<main class="scene">
+
+  <h1>MERRY CHRISTMAS</h1>
+
+  <p class="subtitle">
+    A LITTLE CHRISTMAS SURPRISE
+  </p>
+
+  <svg class="tree" viewBox="0 0 300 390">
+
+    <polygon class="star"
+      points="150,12 158,36 184,36 163,52
+      171,77 150,62 129,77 137,52
+      116,36 142,36"/>
+
+    <path class="tree-line" d="
+      M150 78
+      L116 130 L139 130
+      L94 192 L123 192
+      L67 266 L132 266
+      L132 335 L168 335
+      L168 266 L233 266
+      L177 192 L206 192
+      L161 130 L184 130 Z
+    "/>
+
+    <path class="tree-line" d="
+      M120 151 Q150 170 180 151
+      M101 215 Q150 240 199 215
+      M79 255 Q150 286 221 255
+      M150 335 L150 365
+    "/>
+
+    <circle class="star" cx="150" cy="155" r="4"/>
+    <circle class="star" cx="117" cy="215" r="4"/>
+    <circle class="star" cx="180" cy="215" r="4"/>
+    <circle class="star" cx="100" cy="260" r="4"/>
+    <circle class="star" cx="200" cy="260" r="4"/>
+
+  </svg>
+
+  <div class="decorations">
+    <span>🌲</span>
+    <span class="present">🎁</span>
+    <span class="bell">🔔</span>
+    <span>🎄</span>
+  </div>
+
+  <button id="openBtn" onclick="openLetter()">
+    Open your Christmas letter ♡
+  </button>
+
+  <section class="letter" id="letter">
+
+    <h2>Dear Zuan,</h2>
+
+    <p>
+      Merry Christmas, Zuan! ♡
+      <br><br>
+      I hope everything good comes your way.
+    </p>
+
+    <div class="signature">
+      — From Quyen ♡
+    </div>
+
+  </section>
+
+  <div class="footer">
+    MADE WITH LOVE ♡
+  </div>
+
+</main>
+
+<script>
+// Snowfall
+const snow = document.getElementById("snow");
+
+for (let i = 0; i < 35; i++) {
+  const flake = document.createElement("span");
+  flake.className = "snowflake";
+  flake.textContent = "❄";
+
+  flake.style.left = Math.random() * 100 + "%";
+  flake.style.fontSize = (10 + Math.random() * 15) + "px";
+  flake.style.animationDuration = (6 + Math.random() * 10) + "s";
+  flake.style.animationDelay = (Math.random() * 10) + "s";
+
+  snow.appendChild(flake);
+}
+
+// Open Christmas letter
+function openLetter() {
+  const letter = document.getElementById("letter");
+  const button = document.getElementById("openBtn");
+
+  letter.style.display = "block";
+  button.style.display = "none";
+
+  // Floating hearts
+  for (let i = 0; i < 25; i++) {
+    setTimeout(() => {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.textContent = ["💚", "🤍", "⭐", "✨"][Math.floor(Math.random() * 4)];
+
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = (15 + Math.random() * 20) + "px";
+
+      document.body.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 4500);
+    }, i * 120);
+  }
+
+  letter.scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+  });
+}
+</script>
+
+</body>
+</html>
