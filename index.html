@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -53,27 +52,34 @@ footer{font-size:11px;color:#6d8d7b;margin-top:25px;letter-spacing:1px}
 </style>
 </head>
 <body>
-<div id="reindeer">🦌</div>
+<div id="reindeer" aria-hidden="true">🦌</div>
 <main class="scene">
   <h1>Merry Christmas</h1>
   <p class="subtitle">A little Christmas surprise for you ♡</p>
 
-  <div class="tree-wrap">
-    <svg class="tree-svg" viewBox="0 0 360 390">
+  <div class="tree-wrap" aria-label="Glowing Christmas tree">
+    <svg class="tree-svg" viewBox="0 0 360 390" role="img">
       <polygon class="star" points="180,3 186,17 201,18 190,28 193,43 180,35 167,43 170,28 159,18 174,17" fill="#ffdf70"/>
-      <path class="tree-line" d="M180 48 L151 91 L165 91 L126 143 L146 143 L101 201 L139 201 L82 266 L145 266 L145 323 L215 323 L215 266 L278 266 L221 201 L259 201 L214 143 L234 143 L195 91 L209 91 Z M180 48 L180 323 M145 323 L145 354 L215 354 L215 323 M180 354 L180 376"/>
+      <path class="tree-line" d="
+        M180 48 L151 91 L165 91 L126 143 L146 143 L101 201 L139 201
+        L82 266 L145 266 L145 323 L215 323 L215 266 L278 266 L221 201
+        L259 201 L214 143 L234 143 L195 91 L209 91 Z
+        M180 48 L180 323
+        M145 323 L145 354 L215 354 L215 323
+        M180 354 L180 376
+      "/>
       <path class="tree-line" d="M154 110 Q180 130 206 110 M132 165 Q180 190 228 165 M111 222 Q180 250 249 222 M100 278 Q180 305 260 278" style="animation-delay:1.2s"/>
       <circle class="tree-ornament" cx="180" cy="116" r="4"/>
-      <circle class="tree-ornament" cx="145" cy="177" r="4"/>
-      <circle class="tree-ornament" cx="218" cy="183" r="4"/>
-      <circle class="tree-ornament" cx="122" cy="245" r="4"/>
-      <circle class="tree-ornament" cx="239" cy="246" r="4"/>
-      <circle class="tree-ornament" cx="180" cy="285" r="4"/>
+      <circle class="tree-ornament" cx="145" cy="177" r="4" style="animation-delay:.7s"/>
+      <circle class="tree-ornament" cx="218" cy="183" r="4" style="animation-delay:1.1s"/>
+      <circle class="tree-ornament" cx="122" cy="245" r="4" style="animation-delay:.4s"/>
+      <circle class="tree-ornament" cx="239" cy="246" r="4" style="animation-delay:1.4s"/>
+      <circle class="tree-ornament" cx="180" cy="285" r="4" style="animation-delay:.9s"/>
     </svg>
   </div>
   <div class="ground-glow"></div>
 
-  <div class="decor">
+  <div class="decor" aria-hidden="true">
     <span>🎁</span><span class="bell">🔔</span><span>❄️</span><span>🌲</span><span>⭐</span>
   </div>
 
@@ -87,13 +93,14 @@ footer{font-size:11px;color:#6d8d7b;margin-top:25px;letter-spacing:1px}
     <p>— From Quyen ♡</p>
   </div>
 
-  <button id="musicBtn">▶ Play Christmas Music</button>
+  <button id="musicBtn" type="button">▶ Play Christmas Music</button>
   <p class="music-hint">We Wish You a Merry Christmas ♡</p>
   <footer>Made with a little Christmas magic ✧</footer>
 </main>
 
-<audio id="christmasMusic" preload="auto" loop>
-  <source src="christmas-song.mp3" type="audio/mpeg">
+<audio id="christmasMusic" controls preload="metadata" loop style="display:block;width:min(90vw,340px);margin:12px auto;">
+  <source src="./christmas-song.mp3" type="audio/mpeg">
+  Your browser does not support audio playback.
 </audio>
 
 <script>
@@ -112,9 +119,8 @@ async function startMusic(){
     tapNote.textContent = 'Tap again to play Christmas music ♡';
   }
 }
-document.addEventListener('pointerdown', function(){
-  if(!musicStarted) startMusic();
-}, {once:true});
+// Tap the visible Play button or the page's music button to start audio.
+// Mobile browsers require a user gesture before audible playback.
 musicBtn.addEventListener('click', async()=>{
   if(music.paused) await startMusic();
   else{
@@ -141,6 +147,8 @@ function createHeart(){
   document.body.appendChild(el);
   setTimeout(()=>el.remove(),6500);
 }
+
+// Gentle snowfall
 for(let i=0;i<42;i++){
   const flake=document.createElement('div');
   flake.className='snow';
@@ -152,6 +160,8 @@ for(let i=0;i<42;i++){
   flake.style.animationDelay=(-Math.random()*18)+'s';
   document.body.appendChild(flake);
 }
+
+// Small Christmas symbols drift upward and fade away
 const symbols=['❄️','✨','🎄','⭐','♡'];
 setInterval(()=>{
   const el=document.createElement('span');
