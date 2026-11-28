@@ -1,441 +1,170 @@
 
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Christmas for Zuan ♡</title>
-
+<title>Merry Christmas ♡</title>
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;min-height:100%;overflow-x:hidden}
+body{
+  background:radial-gradient(ellipse at 50% 35%,#09251b 0%,#03100c 42%,#000 100%);
+  color:#f8f1d8;font-family:Georgia,serif;min-height:100vh;text-align:center;
 }
-
-body {
-  background: #010805;
-  color: white;
-  font-family: Georgia, serif;
-  min-height: 100vh;
-  overflow-x: hidden;
-}
-
-.scene {
-  min-height: 100vh;
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 35px 15px;
-  text-align: center;
-  z-index: 2;
-}
-
-h1 {
-  font-size: clamp(23px, 6vw, 34px);
-  letter-spacing: 5px;
-  color: #bdffd1;
-  text-shadow: 0 0 10px #00ff77,
-               0 0 30px #00ff77;
-  animation: titleGlow 2s infinite alternate;
-}
-
-.subtitle {
-  color: #8ecba4;
-  margin: 12px 0 20px;
-  letter-spacing: 3px;
-  font-size: 12px;
-}
-
-@keyframes titleGlow {
-  to { text-shadow: 0 0 25px #00ff77; }
-}
-
-/* Christmas tree */
-
-.tree {
-  width: min(85vw, 330px);
-  overflow: visible;
-}
-
-.tree-line {
-  fill: none;
-  stroke: #48ff9a;
-  stroke-width: 2.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-dasharray: 1300;
-  stroke-dashoffset: 1300;
-  filter: drop-shadow(0 0 5px #00ff77)
-          drop-shadow(0 0 15px #00ff77);
-  animation: drawTree 5s ease forwards;
-}
-
-@keyframes drawTree {
-  to { stroke-dashoffset: 0; }
-}
-
-.star {
-  fill: #fff4a3;
-  filter: drop-shadow(0 0 12px gold);
-  animation: starGlow 1.3s infinite alternate;
-  transform-box: fill-box;
-  transform-origin: center;
-}
-
-@keyframes starGlow {
-  to { transform: scale(1.3) rotate(20deg); }
-}
-
-/* Floating icons */
-
-.floating {
-  position: fixed;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-  z-index: 3;
-}
-
-.float-icon {
-  position: absolute;
-  bottom: -60px;
-  font-size: 25px;
-  animation: floatUp 12s linear infinite;
-  filter: drop-shadow(0 0 8px #39ff91);
-}
-
-.float-icon:nth-child(1) { left: 5%; animation-delay: 0s; }
-.float-icon:nth-child(2) { left: 20%; animation-delay: 2s; }
-.float-icon:nth-child(3) { left: 35%; animation-delay: 4s; }
-.float-icon:nth-child(4) { left: 50%; animation-delay: 1s; }
-.float-icon:nth-child(5) { left: 65%; animation-delay: 5s; }
-.float-icon:nth-child(6) { left: 80%; animation-delay: 3s; }
-.float-icon:nth-child(7) { left: 93%; animation-delay: 6s; }
-
-@keyframes floatUp {
-  0% {
-    transform: translateY(0) rotate(0);
-    opacity: 0;
-  }
-  15% { opacity: 1; }
-  85% { opacity: 1; }
-  100% {
-    transform: translateY(-115vh) rotate(360deg);
-    opacity: 0;
-  }
-}
-
-/* Snow */
-
-.snow {
-  position: fixed;
-  inset: -100px 0 0;
-  pointer-events: none;
-  z-index: 4;
-}
-
-.snowflake {
-  position: absolute;
-  top: -30px;
-  color: white;
-  text-shadow: 0 0 10px #baffff;
-  animation: snowFall linear infinite;
-}
-
-@keyframes snowFall {
-  to {
-    transform: translateY(115vh) rotate(360deg);
-  }
-}
-
-/* Moving deer */
-
-.deer {
-  position: fixed;
-  top: 18%;
-  left: -100px;
-  font-size: 38px;
-  z-index: 2;
-  animation: deerRun 15s linear infinite;
-  filter: drop-shadow(0 0 10px gold);
-}
-
-@keyframes deerRun {
-  from { left: -100px; }
-  to { left: 110%; }
-}
-
-/* Decorations */
-
-.decorations {
-  display: flex;
-  gap: 22px;
-  margin: 20px 0;
-  font-size: 27px;
-  justify-content: center;
-}
-
-.present {
-  animation: shake 2s infinite;
-}
-
-.bell {
-  display: inline-block;
-  animation: ring 1.5s infinite;
-}
-
-@keyframes shake {
-  0%, 90%, 100% { transform: rotate(0); }
-  93% { transform: rotate(12deg); }
-  97% { transform: rotate(-12deg); }
-}
-
-@keyframes ring {
-  0%, 100% { transform: rotate(0); }
-  25% { transform: rotate(15deg); }
-  75% { transform: rotate(-15deg); }
-}
-
-/* Button */
-
-button {
-  border: 1px solid #43ff91;
-  border-radius: 30px;
-  background: #052313;
-  color: #c6ffda;
-  padding: 14px 25px;
-  font-size: 14px;
-  letter-spacing: 1px;
-  cursor: pointer;
-  box-shadow: 0 0 15px #00ff77;
-  transition: .3s;
-}
-
-button:hover {
-  background: #0c4a28;
-  box-shadow: 0 0 30px #00ff77;
-  transform: scale(1.05);
-}
-
-/* Letter */
-
-.letter {
-  display: none;
-  width: min(92vw, 430px);
-  padding: 30px 22px;
-  margin: 25px auto;
-  border: 1px solid #54ff9c;
-  border-radius: 18px;
-  background: rgba(0, 25, 13, .94);
-  box-shadow: 0 0 20px #00ff77,
-              inset 0 0 20px #06391e;
-  animation: letterOpen 1.5s ease forwards;
-  line-height: 2;
-}
-
-@keyframes letterOpen {
-  from {
-    opacity: 0;
-    transform: translateY(35px) scale(.9);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-.letter h2 {
-  color: #c5ffda;
-  margin-bottom: 20px;
-  text-shadow: 0 0 10px #00ff77;
-}
-
-.letter p {
-  font-size: 17px;
-  color: #effff3;
-}
-
-.signature {
-  margin-top: 25px;
-  font-size: 22px;
-  font-style: italic;
-  color: #baffd1;
-  text-shadow: 0 0 10px #00ff77;
-}
-
-.footer {
-  color: #72b98e;
-  font-size: 11px;
-  letter-spacing: 3px;
-  margin-top: 25px;
-}
-
-/* Hearts after opening */
-
-.heart {
-  position: fixed;
-  bottom: -30px;
-  z-index: 8;
-  pointer-events: none;
-  animation: heartUp 4s ease-out forwards;
-}
-
-@keyframes heartUp {
-  to {
-    transform: translateY(-100vh) rotate(40deg);
-    opacity: 0;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .snowflake, .deer, .float-icon {
-    animation-duration: 30s;
-  }
-}
+.scene{position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:34px 16px 55px;overflow:hidden}
+h1{font-size:clamp(25px,6vw,42px);font-weight:normal;letter-spacing:2px;color:#f5df9b;text-shadow:0 0 12px #d9ad48,0 0 28px #987020;margin:0 0 10px}
+.subtitle{color:#c9d9c9;font-size:14px;letter-spacing:2px;margin:0 0 16px}
+.tree-wrap{position:relative;width:min(78vw,360px);height:min(90vw,390px);max-height:390px;margin:0 auto 12px;filter:drop-shadow(0 0 10px #00ff8c)}
+.tree-svg{width:100%;height:100%;overflow:visible}
+.tree-line{fill:none;stroke:#19ff8b;stroke-width:3.1;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 5px #00ff88) drop-shadow(0 0 12px #00c96a);stroke-dasharray:1200;stroke-dashoffset:1200;animation:drawTree 4.2s ease forwards}
+@keyframes drawTree{to{stroke-dashoffset:0}}
+.star{transform-origin:180px 25px;animation:starTwinkle 2s ease-in-out infinite alternate;filter:drop-shadow(0 0 8px #ffd95b)}
+@keyframes starTwinkle{from{opacity:.65;transform:scale(.88) rotate(-8deg)}to{opacity:1;transform:scale(1.15) rotate(8deg)}}
+.tree-ornament{fill:#f6d36d;filter:drop-shadow(0 0 7px #f6d36d);animation:ornament 2.5s ease-in-out infinite alternate}
+@keyframes ornament{to{opacity:.45}}
+.ground-glow{width:150px;height:10px;border-radius:50%;background:#00ff8c;filter:blur(17px);opacity:.55;margin-top:-8px}
+.decor{font-size:clamp(22px,5vw,32px);display:flex;gap:17px;justify-content:center;margin:14px 0}
+.decor span{display:inline-block;animation:float 3s ease-in-out infinite}
+.decor span:nth-child(2n){animation-delay:-1.2s}
+@keyframes float{0%,100%{transform:translateY(4px) rotate(-5deg)}50%{transform:translateY(-12px) rotate(6deg)}}
+.gift{animation:wobble 2.2s ease-in-out infinite!important}
+@keyframes wobble{0%,80%,100%{transform:rotate(0)}84%{transform:rotate(-9deg)}90%{transform:rotate(9deg)}95%{transform:rotate(-5deg)}}
+.bell{animation:swing 2s ease-in-out infinite!important;transform-origin:top center}
+@keyframes swing{0%,100%{transform:rotate(0)}25%{transform:rotate(13deg)}75%{transform:rotate(-13deg)}}
+#reindeer{position:fixed;left:-100px;top:22%;font-size:38px;z-index:2;animation:reindeerRun 17s linear infinite}
+@keyframes reindeerRun{0%{transform:translateX(-100px)}100%{transform:translateX(calc(100vw + 130px))}}
+.snow{position:fixed;top:-15px;color:#fff;pointer-events:none;z-index:3;text-shadow:0 0 7px #bfffe3;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) translateX(35px) rotate(360deg)}}
+.tap-note{font-size:14px;color:#e8d9a8;letter-spacing:1px;margin:8px 0 18px;animation:pulse 1.8s infinite}
+@keyframes pulse{50%{opacity:.45}}
+button{font-family:Georgia,serif;cursor:pointer;border:1px solid #d8bd70;color:#f8e9b8;background:rgba(8,42,28,.8);padding:13px 22px;border-radius:30px;letter-spacing:.5px;box-shadow:0 0 14px #087c48;transition:.25s}
+button:hover{background:#105b39;box-shadow:0 0 22px #00d879;transform:translateY(-2px)}
+#letter{display:none;max-width:440px;width:min(90vw,440px);margin:22px auto 0;padding:26px 22px;border:1px solid #c8a95c;border-radius:14px;background:linear-gradient(145deg,rgba(8,38,27,.96),rgba(0,0,0,.94));box-shadow:0 0 24px #0b9b59, inset 0 0 20px rgba(220,185,90,.08);line-height:1.9;animation:letterIn 1s ease both}
+@keyframes letterIn{from{opacity:0;transform:translateY(20px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+#letter h2{color:#f1d78f;font-weight:normal}
+#letter p{margin:8px 0}
+.heart{position:fixed;bottom:-35px;z-index:8;pointer-events:none;animation:heartUp 4.2s ease-out forwards}
+@keyframes heartUp{to{transform:translateY(-110vh) translateX(var(--drift)) rotate(35deg);opacity:0}}
+.music-hint{font-size:12px;color:#b9c9bd;margin-top:12px}
+#musicBtn{margin-top:4px;font-size:13px;padding:9px 17px}
+footer{font-size:11px;color:#6d8d7b;margin-top:25px;letter-spacing:1px}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
 </style>
 </head>
-
 <body>
-
-<div class="floating">
-  <span class="float-icon">🌲</span>
-  <span class="float-icon">⭐</span>
-  <span class="float-icon">❄️</span>
-  <span class="float-icon">🎁</span>
-  <span class="float-icon">🔔</span>
-  <span class="float-icon">🦌</span>
-  <span class="float-icon">🎄</span>
-</div>
-
-<div class="snow" id="snow"></div>
-
-<div class="deer">🦌</div>
-
+<div id="reindeer">🦌</div>
 <main class="scene">
+  <h1>Merry Christmas</h1>
+  <p class="subtitle">A little Christmas surprise for you ♡</p>
 
-  <h1>MERRY CHRISTMAS</h1>
+  <div class="tree-wrap">
+    <svg class="tree-svg" viewBox="0 0 360 390">
+      <polygon class="star" points="180,3 186,17 201,18 190,28 193,43 180,35 167,43 170,28 159,18 174,17" fill="#ffdf70"/>
+      <path class="tree-line" d="M180 48 L151 91 L165 91 L126 143 L146 143 L101 201 L139 201 L82 266 L145 266 L145 323 L215 323 L215 266 L278 266 L221 201 L259 201 L214 143 L234 143 L195 91 L209 91 Z M180 48 L180 323 M145 323 L145 354 L215 354 L215 323 M180 354 L180 376"/>
+      <path class="tree-line" d="M154 110 Q180 130 206 110 M132 165 Q180 190 228 165 M111 222 Q180 250 249 222 M100 278 Q180 305 260 278" style="animation-delay:1.2s"/>
+      <circle class="tree-ornament" cx="180" cy="116" r="4"/>
+      <circle class="tree-ornament" cx="145" cy="177" r="4"/>
+      <circle class="tree-ornament" cx="218" cy="183" r="4"/>
+      <circle class="tree-ornament" cx="122" cy="245" r="4"/>
+      <circle class="tree-ornament" cx="239" cy="246" r="4"/>
+      <circle class="tree-ornament" cx="180" cy="285" r="4"/>
+    </svg>
+  </div>
+  <div class="ground-glow"></div>
 
-  <p class="subtitle">
-    A LITTLE CHRISTMAS SURPRISE
-  </p>
-
-  <svg class="tree" viewBox="0 0 300 390">
-
-    <polygon class="star"
-      points="150,12 158,36 184,36 163,52
-      171,77 150,62 129,77 137,52
-      116,36 142,36"/>
-
-    <path class="tree-line" d="
-      M150 78
-      L116 130 L139 130
-      L94 192 L123 192
-      L67 266 L132 266
-      L132 335 L168 335
-      L168 266 L233 266
-      L177 192 L206 192
-      L161 130 L184 130 Z
-    "/>
-
-    <path class="tree-line" d="
-      M120 151 Q150 170 180 151
-      M101 215 Q150 240 199 215
-      M79 255 Q150 286 221 255
-      M150 335 L150 365
-    "/>
-
-    <circle class="star" cx="150" cy="155" r="4"/>
-    <circle class="star" cx="117" cy="215" r="4"/>
-    <circle class="star" cx="180" cy="215" r="4"/>
-    <circle class="star" cx="100" cy="260" r="4"/>
-    <circle class="star" cx="200" cy="260" r="4"/>
-
-  </svg>
-
-  <div class="decorations">
-    <span>🌲</span>
-    <span class="present">🎁</span>
-    <span class="bell">🔔</span>
-    <span>🎄</span>
+  <div class="decor">
+    <span>🎁</span><span class="bell">🔔</span><span>❄️</span><span>🌲</span><span>⭐</span>
   </div>
 
-  <button id="openBtn" onclick="openLetter()">
-    Open your Christmas letter ♡
-  </button>
+  <p class="tap-note" id="tapNote">Tap anywhere to play Christmas music ♡</p>
+  <button id="openLetter">Open your Christmas letter ♡</button>
 
-  <section class="letter" id="letter">
-
+  <div id="letter">
     <h2>Dear Zuan,</h2>
-
-    <p>
-      Merry Christmas, Zuan! ♡
-      <br><br>
-      I hope everything good comes your way.
-    </p>
-
-    <div class="signature">
-      — From Quyen ♡
-    </div>
-
-  </section>
-
-  <div class="footer">
-    MADE WITH LOVE ♡
+    <p>Merry Christmas, Zuan! ♡</p>
+    <p>I hope everything good comes your way.</p>
+    <p>— From Quyen ♡</p>
   </div>
 
+  <button id="musicBtn">▶ Play Christmas Music</button>
+  <p class="music-hint">We Wish You a Merry Christmas ♡</p>
+  <footer>Made with a little Christmas magic ✧</footer>
 </main>
 
+<audio id="christmasMusic" preload="auto" loop>
+  <source src="christmas-song.mp3" type="audio/mpeg">
+</audio>
+
 <script>
-// Snowfall
-const snow = document.getElementById("snow");
+const music = document.getElementById('christmasMusic');
+const tapNote = document.getElementById('tapNote');
+const musicBtn = document.getElementById('musicBtn');
+let musicStarted = false;
 
-for (let i = 0; i < 35; i++) {
-  const flake = document.createElement("span");
-  flake.className = "snowflake";
-  flake.textContent = "❄";
-
-  flake.style.left = Math.random() * 100 + "%";
-  flake.style.fontSize = (10 + Math.random() * 15) + "px";
-  flake.style.animationDuration = (6 + Math.random() * 10) + "s";
-  flake.style.animationDelay = (Math.random() * 10) + "s";
-
-  snow.appendChild(flake);
-}
-
-// Open Christmas letter
-function openLetter() {
-  const letter = document.getElementById("letter");
-  const button = document.getElementById("openBtn");
-
-  letter.style.display = "block";
-  button.style.display = "none";
-
-  // Floating hearts
-  for (let i = 0; i < 25; i++) {
-    setTimeout(() => {
-      const heart = document.createElement("div");
-      heart.className = "heart";
-      heart.textContent = ["💚", "🤍", "⭐", "✨"][Math.floor(Math.random() * 4)];
-
-      heart.style.left = Math.random() * 100 + "vw";
-      heart.style.fontSize = (15 + Math.random() * 20) + "px";
-
-      document.body.appendChild(heart);
-
-      setTimeout(() => heart.remove(), 4500);
-    }, i * 120);
+async function startMusic(){
+  try{
+    await music.play();
+    musicStarted = true;
+    tapNote.textContent = '♪ Merry Christmas ♡';
+    musicBtn.textContent = '⏸ Pause Christmas Music';
+  }catch(e){
+    tapNote.textContent = 'Tap again to play Christmas music ♡';
   }
-
-  letter.scrollIntoView({
-    behavior: "smooth",
-    block: "center"
-  });
 }
-</script>
+document.addEventListener('pointerdown', function(){
+  if(!musicStarted) startMusic();
+}, {once:true});
+musicBtn.addEventListener('click', async()=>{
+  if(music.paused) await startMusic();
+  else{
+    music.pause();
+    musicBtn.textContent = '▶ Play Christmas Music';
+  }
+});
 
+document.getElementById('openLetter').addEventListener('click',()=>{
+  const letter=document.getElementById('letter');
+  letter.style.display='block';
+  document.getElementById('openLetter').style.display='none';
+  for(let i=0;i<24;i++) createHeart();
+});
+function createHeart(){
+  const el=document.createElement('span');
+  el.className='heart';
+  el.textContent=['♡','♥','✧','✨'][Math.floor(Math.random()*4)];
+  el.style.left=Math.random()*100+'vw';
+  el.style.fontSize=(14+Math.random()*20)+'px';
+  el.style.color=Math.random()>.5?'#baffd2':'#f4d987';
+  el.style.setProperty('--drift',(Math.random()*120-60)+'px');
+  el.style.animationDuration=(3+Math.random()*3)+'s';
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(),6500);
+}
+for(let i=0;i<42;i++){
+  const flake=document.createElement('div');
+  flake.className='snow';
+  flake.textContent=Math.random()>.5?'❄':'·';
+  flake.style.left=Math.random()*100+'vw';
+  flake.style.fontSize=(8+Math.random()*15)+'px';
+  flake.style.opacity=.25+Math.random()*.7;
+  flake.style.animationDuration=(7+Math.random()*13)+'s';
+  flake.style.animationDelay=(-Math.random()*18)+'s';
+  document.body.appendChild(flake);
+}
+const symbols=['❄️','✨','🎄','⭐','♡'];
+setInterval(()=>{
+  const el=document.createElement('span');
+  el.className='heart';
+  el.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+  el.style.left=Math.random()*100+'vw';
+  el.style.color='#b9f7d0';
+  el.style.fontSize=(13+Math.random()*15)+'px';
+  el.style.setProperty('--drift',(Math.random()*90-45)+'px');
+  el.style.animationDuration=(5+Math.random()*3)+'s';
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(),8500);
+},1100);
+</script>
 </body>
 </html>
